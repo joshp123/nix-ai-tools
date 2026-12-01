@@ -2,13 +2,13 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "markit";
-  version = "0.8.0";
+  version = "0.8.1";
 
   src = fetchFromGitHub {
     owner = "Michaelliv";
     repo = "markit";
     rev = "v${version}";
-    hash = "sha256-P+E+dxLRGaqBl95GxubAwMBTKA6OTMfFG8c2G/sqjnk=";
+    hash = "sha256-dBBhRU6kYu+yyDa1kt4IRUTSEo0AhTuvFan8dM6Qklk=";
   };
 
   # Since 0.6 the conversion engine is Rust and the crate ships the same
@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
   # under rust/, which nix-update can refresh through cargoHash on bumps.
   sourceRoot = "${src.name}/rust";
 
-  cargoHash = "sha256-d/SVu/iGyRL6KWGL0OR5VlxDN1fCHY+HVbxI63fFJUY=";
+  cargoHash = "sha256-iT9rLSSgS/wVjmXnELlOnXI2PT20PGfqcunxZ1HA2zI=";
 
   # The build sandbox's stdout is a pty, so color tests need NO_COLOR.
   preCheck = "export NO_COLOR=1";

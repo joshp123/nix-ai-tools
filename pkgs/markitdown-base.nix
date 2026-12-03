@@ -2,7 +2,7 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "markitdown";
-  version = "0.1.9";
+  version = "0.1.10";
   format = "wheel";
 
   src = fetchPypi {
@@ -11,7 +11,7 @@ python3Packages.buildPythonApplication rec {
     python = "py3";
     abi = "none";
     platform = "any";
-    hash = "sha256-UvWcSL6pz4hyJMViR/ZI1ovreqevWhLUFHSCEMg8IOo=";
+    hash = "sha256-BpclmLgYG+rGE/tBh2JVFviPnFQaYttmelPwt+26eh0=";
   };
 
   propagatedBuildInputs = with python3Packages; [

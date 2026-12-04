@@ -4,7 +4,7 @@
 }:
 
 let
-  version = "2.3.0";
+  version = "2.4.0";
 in
 stdenvNoCC.mkDerivation {
   pname = "pi-autoresearch";
@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation {
     owner = "davebcn87";
     repo = "pi-autoresearch";
     rev = "v${version}";
-    hash = "sha256-USF+pbIAce2RfqkhtU6WXtPC3lKLOULGi39IDGJQ0xA=";
+    hash = "sha256-frbri/5MLMmXx8Swh4p6Cp7K2nKAeb6HDbjfhn2bzGk=";
   };
 
   dontBuild = true;

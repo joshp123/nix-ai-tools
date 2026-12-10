@@ -5,13 +5,13 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "codex";
-  version = "0.175.0";
+  version = "0.176.0";
 
   src = fetchurl {
     # The package layout ships codex-code-mode-host, which the shell tool spawns
     # from the directory codex was invoked from, plus the bundled rg.
     url = "https://github.com/openai/codex/releases/download/rust-v${version}/codex-package-aarch64-apple-darwin.tar.gz";
-    hash = "sha256-uUXYiqUTxuqnu4ys+OgWIuh2U+crIFurrNiWI2IACRU=";
+    hash = "sha256-IRjr2mTt07V8KOScgXm+vOYnBveYgd1mz9g/xbJFVlU=";
   };
 
   sourceRoot = ".";

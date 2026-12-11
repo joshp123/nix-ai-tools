@@ -46,17 +46,17 @@ let
     [ "npm_config_offline=\"false\"" ]
     (builtins.readFile "${path}/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh")
   ));
-  version = "1.9.1";
-  piNpmDepsHash = "sha256-aSBsiTHZvJSsQvSUkab/vhpJUoX+zodzHWwh2/CEMHg=";
+  version = "1.10.0";
+  piNpmDepsHash = "sha256-Y9cQ9Ow4hC/nY7fxpDziEPU3BNVZXsWXYHvYQGI7X30=";
   src = fetchFromGitHub {
     owner = "earendil-works";
     repo = "pi";
     rev = "v${version}";
-    hash = "sha256-5YdBrtbIxbu39/wpbaUir3T+KinU9EXUX0ITymLch8o=";
+    hash = "sha256-ip/MzyjVi29f2MoYCYYPIN3UpeUmAElD2U7D/h5A6KE=";
   };
   piAiRelease = fetchurl {
     url = "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-${version}.tgz";
-    hash = "sha256-g6nEUD3E9G5CdRO8gL57Y9APTB9/Rl+9nTB8YlN0XXU=";
+    hash = "sha256-9CBEAIPUAZ6VfrqoytZ9gYc8ZmIy8Ii5vE3UrlWNfBE=";
   };
 in
 buildNpmPackage {

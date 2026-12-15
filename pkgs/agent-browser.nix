@@ -6,7 +6,7 @@
 # One release binary per package so nix-update can bump the hash; CI, the
 # workstation and the Mac mini are all aarch64-darwin.
 let
-  version = "0.45.0";
+  version = "0.45.1";
 in
 stdenvNoCC.mkDerivation {
   pname = "agent-browser";
@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/vercel-labs/agent-browser/releases/download/v${version}/agent-browser-darwin-arm64";
-    hash = "sha256-vdZlzd78xhSI4P/jg9eu4z1Ht6a1s23HWuENHoJ4Jvc=";
+    hash = "sha256-LQZvGNcV736J61vUAmzSombpUyyeHc0H/gGL34cYP8c=";
   };
   dontUnpack = true;
 

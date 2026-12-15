@@ -6,11 +6,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "claude-code";
-  version = "2.1.347";
+  version = "2.1.348";
 
   src = fetchurl {
     url = "https://downloads.claude.ai/claude-code-releases/${version}/darwin-arm64/claude";
-    hash = "sha256-Xcnaxd7eUmuMn8e4zO68PItzHwv3BbpZtWmJdBKJTlc=";
+    hash = "sha256-qV2x54xryMhVT1uI89uIdrCZD2CUe/w5S/1qqyN97fw=";
   };
 
   dontUnpack = true;

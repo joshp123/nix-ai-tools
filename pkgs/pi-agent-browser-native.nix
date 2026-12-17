@@ -4,9 +4,9 @@
   inherit pi-coding-agent;
 }) rec {
   pname = "pi-agent-browser-native";
-  version = "0.9.87";
+  version = "0.9.88";
   url = "https://registry.npmjs.org/pi-agent-browser-native/-/pi-agent-browser-native-${version}.tgz";
-  hash = "sha256-0woyHk03DOAqkzLvztF8kF9i8znUunEgJc2TtahBUkY=";
+  hash = "sha256-O4/754jlB7pX9+rOGo+UxMomabwnNXoWGGVnNftydhU=";
   binEntries = [
     "pi-agent-browser-config:scripts/config.mjs"
     "pi-agent-browser-doctor:scripts/doctor.mjs"

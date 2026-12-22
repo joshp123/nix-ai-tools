@@ -9,11 +9,11 @@
 # version. Driver releases are GitHub pre-releases: auto-bump passes the newest
 # cua-driver-rs-v* tag explicitly and refreshes the skills hash itself.
 let
-  version = "0.84.0";
+  version = "0.84.1";
   releaseUrl = "https://github.com/trycua/cua/releases/download/cua-driver-rs-v${version}";
   skills = fetchurl {
     url = "${releaseUrl}/cua-driver-rs-v${version}-skills.tar.gz";
-    hash = "sha256-BiHALfhGWn73sEkW9RwhWojIbmhGQ8sZ9e+yKyO8XRQ=";
+    hash = "sha256-gHjxC3yMi4UrjwDD18utZjI47WGANpdavyhdjGSyJcw=";
   };
 in
 stdenvNoCC.mkDerivation {
@@ -22,7 +22,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "${releaseUrl}/cua-driver-rs-${version}-darwin-arm64.tar.gz";
-    hash = "sha256-Y+S1/Z8Aur+qcUN21TpAThcVib42HHgPjvzZdebTyy0=";
+    hash = "sha256-fl2v5jiBQ2b42XvbWer74GpXkVA+BZcuYpQbaPEycKI=";
   };
 
   dontConfigure = true;

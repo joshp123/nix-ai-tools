@@ -18,37 +18,28 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          fetch-depth: 0
 
       - name: Install Nix
         uses: DeterminateSystems/determinate-nix-action@d96678350ffd6a456235832eb11e1c491589b7bb # v3
 
+      # Uploads everything the job builds when the job ends.
       - name: Use the binary cache
         uses: cachix/cachix-action@5f2d7c5294214f71b873db4b969586b980625e71 # v17
         with:
           name: joshp123-nix-ai-tools
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
-      - name: Auto-bump packages (source builds run in CI)
-        id: bump
+      - name: Bump, build and commit each package
         env:
-          AUTO_BUMP_BUILD: "1"
-          AUTO_BUMP_SYSTEM: "aarch64-darwin"
           GITHUB_TOKEN: ${{ github.token }} # raises GitHub's API rate limit
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
         run: ./scripts/auto-bump.sh
 
-      - name: Commit and push
-        if: steps.bump.outputs.has_updates == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "chore: auto-bump" || exit 0
-          git push
-
-      - name: Report package failures
-        if: steps.bump.outputs.has_failures == 'true'
-        run: |
-          echo "One or more packages failed to update or build. Green package updates were still published." >&2
-          exit 1
+      # The step above fails when any package could not be updated. The others
+      # are committed by then, so push them either way.
+      - name: Push
+        if: ${{ !cancelled() }}
+        run: git push

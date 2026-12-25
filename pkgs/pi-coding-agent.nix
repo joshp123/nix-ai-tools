@@ -143,7 +143,10 @@ buildNpmPackage {
   # the model data unpacked from the pi-ai release in postPatch.
   npmBuildScript = "build:offline";
 
-  passthru.runtimeNode = nodejs-slim_22;
+  passthru = {
+    runtimeNode = nodejs-slim_22;
+    inherit piAiRelease;
+  };
 
   env = {
     CI = "1";

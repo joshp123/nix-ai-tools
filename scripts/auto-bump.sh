@@ -5,7 +5,6 @@ set -euo pipefail
 # own bump builds already see the new Pi.
 DEFAULT_PACKAGES=(
   pi-coding-agent
-  agent-browser
   claude-code
   codex
   cua-driver
@@ -16,15 +15,12 @@ DEFAULT_PACKAGES=(
   markitdown-ocr
   pi-autoresearch
   pi-web-search
-  pi-agent-browser-native
-  pi-diff-review
   qmd
   xcodebuildmcp
 )
 # Built with pkgs/pi-package.nix; their npm lockfiles follow each bump.
 PI_PACKAGES=(
   pi-web-search
-  pi-agent-browser-native
 )
 AUTO_SYSTEM=${AUTO_BUMP_SYSTEM:-aarch64-darwin}
 AUTO_BUILD=${AUTO_BUMP_BUILD:-}
@@ -287,9 +283,6 @@ for pkg in "${PACKAGES[@]}"; do
       ;;
     pi-web-search)
       update_flags+=(--version "$(latest_npm_version pi-web-search)" --override-filename pkgs/pi-web-search.nix)
-      ;;
-    pi-agent-browser-native)
-      update_flags+=(--version "$(latest_npm_version pi-agent-browser-native)" --override-filename pkgs/pi-agent-browser-native.nix)
       ;;
   esac
 

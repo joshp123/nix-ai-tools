@@ -1,17 +1,12 @@
-agent-browser
-cass
 claude-code
-cm
 codex
 cua-driver
 dash-mcp-server
 herdr
 markit
 markitdown
-pi-agent-browser-native
 pi-autoresearch
 pi-coding-agent
 pi-web-search
 qmd
-spogo
 xcodebuildmcp

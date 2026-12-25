@@ -42,3 +42,7 @@ let its last build fail, run it for `pi-web-search`, and commit both.
 
 A push to `main` builds every package and uploads it to the cache
 (`.github/workflows/ci.yml`).
+
+---
+
+[For AI agents](https://jjpcodes.com/agents/nix-ai-tools/)

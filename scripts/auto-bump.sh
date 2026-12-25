@@ -142,21 +142,25 @@ with open(path, "w") as f:
 PY
 }
 
-# cua-driver releases are GitHub pre-releases and the repo's "Latest" release is
-# another product, so take the newest cua-driver-rs-v* tag that upstream has
-# not withdrawn (one x.y.z per line, "#" starts a comment). Fails when either
-# list cannot be read: an unread withdrawn list must never count as empty.
+# cua-driver shares its repo with other products, and upstream tags versions it
+# never publishes. So take the newest release that has both files this package
+# needs and that upstream has not withdrawn. Fails when either list cannot be
+# read: an unread withdrawn list must never count as empty.
 # Called as an if condition, where errexit is off, so each step is checked.
 latest_cua_driver_version() {
-  local list withdrawn version
-  list=$(curl -fsSL https://raw.githubusercontent.com/trycua/cua/main/.github/release-state/cua-driver-rs-withdrawn-versions) || return 1
-  withdrawn=$(printf '%s\n' "$list" | sed 's/#.*//' | tr -s '[:space:]' '\n' | grep -E '^[0-9]' || true)
-  version=$(git ls-remote --tags --refs https://github.com/trycua/cua 'refs/tags/cua-driver-rs-v*' \
-    | sed -n 's|.*refs/tags/cua-driver-rs-v\([0-9][0-9.]*\)$|\1|p' \
-    | { grep -vxF -f <(printf '%s\n' "${withdrawn:-none}") || true; } \
-    | sort -V | tail -1) || return 1
-  [[ -n "$version" ]] || return 1
-  printf '%s\n' "$version"
+  local releases withdrawn
+  releases=$(curl -fsSL ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
+    "https://api.github.com/repos/trycua/cua/releases?per_page=100") || return 1
+  withdrawn=$(curl -fsSL https://raw.githubusercontent.com/trycua/cua/main/.github/release-state/cua-driver-rs-withdrawn-versions) || return 1
+  jq -er --arg withdrawn "$withdrawn" '
+    [ .[]
+      | select(any(.assets[].name; endswith("-darwin-arm64.tar.gz")))
+      | select(any(.assets[].name; endswith("-skills.tar.gz")))
+      | .tag_name | capture("^cua-driver-rs-v(?<version>[0-9.]+)$").version
+    ]
+    - ($withdrawn | split("\n") | map(split(" ")[0]))
+    | max_by(split(".") | map(tonumber))
+  ' <<<"$releases"
 }
 
 # cua-driver ships its skill pack as a second release asset at the same

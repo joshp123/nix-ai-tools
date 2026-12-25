@@ -35,6 +35,7 @@ jobs:
         env:
           AUTO_BUMP_BUILD: "1"
           AUTO_BUMP_SYSTEM: "aarch64-darwin"
+          GITHUB_TOKEN: ${{ github.token }} # raises GitHub's API rate limit
         run: ./scripts/auto-bump.sh
 
       - name: Commit and push

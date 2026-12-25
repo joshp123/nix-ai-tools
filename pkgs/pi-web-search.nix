@@ -25,14 +25,17 @@ stdenvNoCC.mkDerivation rec {
 
   # Load the extension the way Pi does at startup, so that a version that needs
   # something new is never published. RPC mode loads extensions, needs no model
-  # or key, and exits when stdin closes; a load failure exits non-zero. Pi says
-  # nothing when a declared extension file is missing, so look for those first.
+  # or key, and exits when stdin closes; a load failure exits non-zero. It can't
+  # show a dependency that is imported later, or a declared extension file that
+  # is missing, so check for those first.
   doInstallCheck = true;
   nativeInstallCheckInputs = [ jq ];
   installCheckPhase = ''
     runHook preInstallCheck
 
-    (cd "$package" && jq -r '.pi.extensions[]' package.json | xargs ls)
+    package="$out/share/pi/packages/pi-web-search"
+    jq -e '(.dependencies // {}) == {}' "$package/package.json"
+    (cd "$package" && jq -er '.pi.extensions[]' package.json | xargs ls)
     HOME="$TMPDIR" ${pi-coding-agent}/bin/pi --offline --no-session \
       --no-extensions --no-skills --no-prompt-templates --no-themes --no-context-files \
       --extension "$package" --mode rpc </dev/null

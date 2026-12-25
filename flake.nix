@@ -23,30 +23,18 @@
       supports = system: name: lib.elem system (packageSystems.${name} or systems);
 
       mkPackageSet = final: prev:
-        let
-          markitdownPythonPackages = import ./pkgs/markitdown-python-packages.nix {
-            inherit (prev) ffmpeg-headless python3Packages;
-          };
-          markitdownBasePkg = prev.callPackage ./pkgs/markitdown-base.nix {
-            python3Packages = markitdownPythonPackages;
-          };
-          markitdownOcrPkg = prev.callPackage ./pkgs/markitdown-ocr.nix {
-            python3Packages = markitdownPythonPackages;
-            markitdown-base = markitdownBasePkg;
-          };
-        in {
+        {
           claude-code = prev.callPackage ./pkgs/claude-code.nix {};
           codex = prev.callPackage ./pkgs/codex.nix {};
           pi-coding-agent = prev.callPackage ./pkgs/pi-coding-agent.nix { inherit (prev) path; };
           pi-autoresearch = prev.callPackage ./pkgs/pi-autoresearch.nix {};
           dash-mcp-server = prev.callPackage ./pkgs/dash-mcp-server.nix {};
           markit = prev.callPackage ./pkgs/markit.nix {};
-          markitdown-base = markitdownBasePkg;
           markitdown = prev.callPackage ./pkgs/markitdown.nix {
-            markitdown-base = markitdownBasePkg;
-            markitdown-ocr = markitdownOcrPkg;
+            python3Packages = import ./pkgs/markitdown-python-packages.nix {
+              inherit (prev) ffmpeg-headless python3Packages;
+            };
           };
-          markitdown-ocr = markitdownOcrPkg;
           xcodebuildmcp = prev.callPackage ./pkgs/xcodebuildmcp.nix { nodejs = prev.nodejs_22; };
           qmd = prev.callPackage ./pkgs/qmd.nix {
             bun2nix = (nixpkgs.legacyPackages.${prev.stdenv.hostPlatform.system}.extend bun2nix.overlays.default).bun2nix;

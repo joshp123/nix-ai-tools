@@ -11,8 +11,7 @@ DEFAULT_PACKAGES=(
   dash-mcp-server
   herdr
   markit
-  markitdown-base
-  markitdown-ocr
+  markitdown
   pi-autoresearch
   pi-web-search
   qmd
@@ -272,11 +271,8 @@ for pkg in "${PACKAGES[@]}"; do
     markit)
       update_flags+=(--version-regex '^v([0-9].*)$')
       ;;
-    markitdown-base)
+    markitdown)
       update_flags+=(--version "$(latest_pypi_version markitdown)")
-      ;;
-    markitdown-ocr)
-      update_flags+=(--version "$(latest_pypi_version markitdown-ocr)")
       ;;
     qmd)
       update_flags+=(--override-filename pkgs/qmd.nix)

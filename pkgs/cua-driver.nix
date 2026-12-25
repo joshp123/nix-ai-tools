@@ -6,8 +6,7 @@
 # CuaDriver.app is Developer ID signed, notarized and stapled; any change to a
 # Mach-O breaks the signature, so it is copied byte-for-byte with no fixup.
 # The skill pack's tool schemas track the binary, so both assets share one
-# version. Driver releases are GitHub pre-releases: auto-bump passes the newest
-# cua-driver-rs-v* tag explicitly and refreshes the skills hash itself.
+# version. scripts/bump.sh picks that version and refreshes both hashes.
 let
   version = "0.86.0";
   releaseUrl = "https://github.com/trycua/cua/releases/download/cua-driver-rs-v${version}";

@@ -1,23 +1,51 @@
-{ lib, makeWrapper, python3, symlinkJoin, markitdown-base ? python3.pkgs.callPackage ./markitdown-base.nix { }, markitdown-ocr ? python3.pkgs.callPackage ./markitdown-ocr.nix { inherit markitdown-base; } }:
+{ fetchPypi, lib, python3Packages }:
 
-symlinkJoin {
+python3Packages.buildPythonApplication rec {
   pname = "markitdown";
-  inherit (markitdown-base) version;
-  paths = [ markitdown-base ];
+  version = "0.1.10";
+  format = "wheel";
 
-  nativeBuildInputs = [ makeWrapper ];
-
-  postBuild = ''
-    wrapProgram $out/bin/markitdown \
-      --prefix PYTHONPATH : "${markitdown-ocr}/${python3.sitePackages}"
-  '';
-
-  meta = markitdown-base.meta // {
-    description = "MarkItDown CLI with the OCR plugin in the runtime Python path";
-    mainProgram = "markitdown";
+  src = fetchPypi {
+    inherit pname version format;
+    dist = "py3";
+    python = "py3";
+    abi = "none";
+    platform = "any";
+    hash = "sha256-BpclmLgYG+rGE/tBh2JVFviPnFQaYttmelPwt+26eh0=";
   };
 
-  passthru = {
-    inherit markitdown-base markitdown-ocr;
+  propagatedBuildInputs = with python3Packages; [
+    azure-ai-documentintelligence
+    azure-identity
+    beautifulsoup4
+    charset-normalizer
+    defusedxml
+    lxml
+    magika
+    mammoth
+    markdownify
+    olefile
+    openai
+    openpyxl
+    pandas
+    pdfminer-six
+    pdfplumber
+    pydub
+    python-pptx
+    requests
+    speechrecognition
+    xlrd
+    youtube-transcript-api
+  ];
+
+  doCheck = false;
+  pythonImportsCheck = [ "markitdown" ];
+
+  meta = with lib; {
+    description = "Convert files and URLs to Markdown for LLM workflows";
+    homepage = "https://github.com/microsoft/markitdown";
+    license = licenses.mit;
+    platforms = platforms.unix;
+    mainProgram = "markitdown";
   };
 }

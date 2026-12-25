@@ -3,6 +3,7 @@
 # built on top of it. Changes nothing when it is already current. The hourly job
 # runs this for every package; run it by hand the same way.
 set -euo pipefail
+shopt -s inherit_errexit # a failed download inside $(...) stops the script too
 cd "$(dirname "$0")/.."
 
 package=${1:?usage: scripts/bump.sh <package>}
@@ -18,21 +19,30 @@ npm_latest() {
 
 # cua-driver shares its repo with other products, and upstream tags versions it
 # never publishes. So take the newest release that has both files this package
-# needs and that upstream has not withdrawn.
+# needs and that upstream has not withdrawn. The other products fill a page of
+# releases in about ten days, so keep turning pages until there is one.
 cua_driver_latest() {
-  local releases withdrawn
-  releases=$(curl -fsSL ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
-    "https://api.github.com/repos/trycua/cua/releases?per_page=100")
+  local releases withdrawn version page
   withdrawn=$(curl -fsSL https://raw.githubusercontent.com/trycua/cua/main/.github/release-state/cua-driver-rs-withdrawn-versions)
-  jq -er --arg withdrawn "$withdrawn" '
-    [ .[]
-      | select(any(.assets[].name; endswith("-darwin-arm64.tar.gz")))
-      | select(any(.assets[].name; endswith("-skills.tar.gz")))
-      | .tag_name | capture("^cua-driver-rs-v(?<version>[0-9.]+)$").version
-    ]
-    - ($withdrawn | split("\n") | map(split(" ")[0]))
-    | max_by(split(".") | map(tonumber))
-  ' <<<"$releases"
+  for page in {1..10}; do
+    releases=$(curl -fsSL ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
+      "https://api.github.com/repos/trycua/cua/releases?per_page=100&page=$page")
+    version=$(jq -r --arg withdrawn "$withdrawn" '
+      [ .[]
+        | [.assets[].name] as $files
+        | .tag_name | capture("^cua-driver-rs-v(?<version>[0-9.]+)$").version
+        | select(["cua-driver-rs-\(.)-darwin-arm64.tar.gz", "cua-driver-rs-v\(.)-skills.tar.gz"] - $files == [])
+      ]
+      - ($withdrawn | split("\n") | map(sub("#.*"; "") | gsub("\\s"; "")))
+      | max_by(split(".") | map(tonumber)) // empty
+    ' <<<"$releases")
+    if [[ -n "$version" ]]; then
+      echo "$version"
+      return
+    fi
+  done
+  echo "error: none of the newest 1000 releases of trycua/cua is a usable cua-driver" >&2
+  return 1
 }
 
 # nix-update moves the version and the hash of src. Some packages fetch a second

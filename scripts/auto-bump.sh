@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# pi-coding-agent goes first: the pi packages below build against it, so their
-# own bump builds already see the new Pi.
+# pi-coding-agent goes first: pi-web-search builds against it, so its own bump
+# build already sees the new Pi.
 DEFAULT_PACKAGES=(
   pi-coding-agent
   claude-code
@@ -16,10 +16,6 @@ DEFAULT_PACKAGES=(
   pi-web-search
   qmd
   xcodebuildmcp
-)
-# Built with pkgs/pi-package.nix; their npm lockfiles follow each bump.
-PI_PACKAGES=(
-  pi-web-search
 )
 AUTO_SYSTEM=${AUTO_BUMP_SYSTEM:-aarch64-darwin}
 AUTO_BUILD=${AUTO_BUMP_BUILD:-}
@@ -322,15 +318,6 @@ for pkg in "${PACKAGES[@]}"; do
     if [[ "$pkg" == qmd ]] && ! git diff --quiet HEAD -- pkgs/qmd.nix \
       && ! run_with_timeout regenerate_qmd_bun_deps; then
       echo "warn: ${pkg} bun2nix regeneration failed" >&2
-      restore_successful_updates "$successful_patch"
-      failed=1
-      continue
-    fi
-
-    if [[ " ${PI_PACKAGES[*]} " == *" ${pkg} "* ]] \
-      && ! git diff --quiet HEAD -- "pkgs/${pkg}.nix" \
-      && ! run_with_timeout ./scripts/pi-package-lock.sh "$pkg"; then
-      echo "warn: ${pkg} npm lockfile regeneration failed" >&2
       restore_successful_updates "$successful_patch"
       failed=1
       continue

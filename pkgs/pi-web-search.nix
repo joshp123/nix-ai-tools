@@ -4,9 +4,9 @@
   inherit pi-coding-agent;
 }) rec {
   pname = "pi-web-search";
-  version = "1.7.0";
+  version = "2.0.0";
   url = "https://registry.npmjs.org/pi-web-search/-/pi-web-search-${version}.tgz";
-  hash = "sha256-+Ku4Hes13cN/pqA0Nzf+gLEF92X28u0Xdbuf1N3+uI0=";
+  hash = "sha256-X477p4LnoVpM9wc5bCB4I+w6LaGABJyDXeDdh0r1nbo=";
 
   meta = with lib; {
     description = "Provider-native web search and URL context extension for Pi";

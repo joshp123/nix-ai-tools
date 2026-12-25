@@ -35,7 +35,10 @@ the hashes, build it. A bump that builds gets its own commit. One that doesn't i
 undone, the package stays at its last good version, and the job ends red with a
 `warn: <package> could not be updated` line. The other bumps are still pushed.
 
-To move one package by hand, run `./scripts/bump.sh <name>` and commit.
+To move one package by hand, run `./scripts/bump.sh <name>` and commit. A new pi
+is only taken if the current pi-web-search loads in it. If a pi release needs a
+pi-web-search release that needs it back, run the script for `pi-coding-agent`,
+let its last build fail, run it for `pi-web-search`, and commit both.
 
 A push to `main` builds every package and uploads it to the cache
 (`.github/workflows/ci.yml`).

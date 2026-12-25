@@ -20,7 +20,7 @@ fi
 failed=()
 for package in "${packages[@]}"; do
   echo "==> $package"
-  if nix shell --inputs-from . nixpkgs#coreutils -c timeout 20m ./scripts/bump.sh "$package"; then
+  if nix shell --inputs-from . nixpkgs#coreutils -c timeout 10m ./scripts/bump.sh "$package"; then
     if ! git diff --quiet; then
       git commit --quiet --all -m "chore: bump $package to $(nix eval --raw ".#$package.version")"
     fi

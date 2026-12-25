@@ -30,6 +30,8 @@ jobs:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       - name: Bump, build and commit each package
+        id: bump
+        timeout-minutes: 75 # leaves the job time to push what was committed
         env:
           GITHUB_TOKEN: ${{ github.token }} # raises GitHub's API rate limit
           GIT_AUTHOR_NAME: github-actions[bot]
@@ -41,5 +43,5 @@ jobs:
       # The step above fails when any package could not be updated. The others
       # are committed by then, so push them either way.
       - name: Push
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.bump.outcome != 'skipped' }}
         run: git push

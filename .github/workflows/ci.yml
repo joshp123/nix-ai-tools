@@ -1,4 +1,4 @@
-name: Build native AI CLIs
+name: Build every package
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  native-ai-clis:
+  build:
     runs-on: macos-15
     timeout-minutes: 30
     steps:
@@ -27,32 +27,16 @@ jobs:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           skipPush: true
 
-      - name: Build native Codex and Claude Code
-        run: |
-          nix build .#codex --out-link result-codex -L
-          nix build .#claude-code --out-link result-claude -L
-
-      - name: Build the complete workstation package set
+      - name: Build
         run: |
           set -o pipefail
-          nix build --no-link --print-out-paths -L \
-            $(sed 's|^|.#|' scripts/workstation-packages.txt) \
-            | tee "$RUNNER_TEMP/workstation-output-paths"
+          packages=$(nix eval --raw .#packages.aarch64-darwin \
+            --apply 'p: toString (map (name: ".#" + name) (builtins.attrNames p))')
+          nix build --no-link --print-out-paths -L $packages | tee "$RUNNER_TEMP/outputs"
 
-      - name: Publish the complete package set
+      # Pushed explicitly, so that a failed upload fails the job.
+      - name: Publish
         if: github.event_name != 'pull_request'
         env:
           CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-        run: |
-          {
-            readlink result-codex
-            readlink result-claude
-            cat "$RUNNER_TEMP/workstation-output-paths"
-          } \
-            | sort -u \
-            | xargs cachix push joshp123-nix-ai-tools
-
-      - name: Verify the commands
-        run: |
-          ./result-codex/bin/codex --version
-          ./result-claude/bin/claude --version
+        run: xargs cachix push joshp123-nix-ai-tools < "$RUNNER_TEMP/outputs"

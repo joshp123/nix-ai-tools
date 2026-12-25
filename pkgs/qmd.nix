@@ -19,7 +19,7 @@ let
     ];
   });
 in
-bun2nix.writeBunApplication {
+(bun2nix.writeBunApplication {
   pname = "qmd";
   inherit version src;
 
@@ -38,12 +38,13 @@ bun2nix.writeBunApplication {
   '';
 
   nativeBuildInputs = [ makeWrapper ];
-
+}).overrideAttrs {
+  # bun2nix drops the meta it is given, and the flake reads the platforms here.
   meta = with lib; {
     description = "Query Markup Documents";
     homepage = "https://github.com/tobi/qmd";
     license = licenses.mit;
-    platforms = [ "aarch64-darwin" "x86_64-darwin" ];
+    platforms = platforms.darwin;
     mainProgram = "qmd";
   };
 }

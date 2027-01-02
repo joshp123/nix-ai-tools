@@ -8,11 +8,11 @@
 # The skill pack's tool schemas track the binary, so both assets share one
 # version. scripts/bump.sh picks that version and refreshes both hashes.
 let
-  version = "0.91.1";
+  version = "0.92.0";
   releaseUrl = "https://github.com/trycua/cua/releases/download/cua-driver-rs-v${version}";
   skills = fetchurl {
     url = "${releaseUrl}/cua-driver-rs-v${version}-skills.tar.gz";
-    hash = "sha256-ishWBg77FzzxhJ2ixzM8temY5j/WPQrd7X76Pi+jBmk=";
+    hash = "sha256-AuUOJRgxtVEqU2VAMQAcQTZbMAesjA63f6fjd+bWIyY=";
   };
 in
 stdenvNoCC.mkDerivation {
@@ -21,7 +21,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "${releaseUrl}/cua-driver-rs-${version}-darwin-arm64.tar.gz";
-    hash = "sha256-dSszJN9FoAgqo5wQXiTCbO04dOTBVDL6zOrCuEu8BDA=";
+    hash = "sha256-j98WnzILr2enaxC3dhh/WfbwLIrtMpsdDfqx4urHMzY=";
   };
 
   dontConfigure = true;
